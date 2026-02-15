@@ -1,4 +1,4 @@
-import api from './api';
+import api from "./api";
 
 export const userService = {
   getUser: async (userId) => {
@@ -15,6 +15,10 @@ export const userService = {
   },
   deleteUser: async (userId) => {
     const response = await api.delete(`/User/${userId}`);
+    return response.data;
+  },
+  toggleDarkMode: async (userId, darkMode) => {
+    const response = await api.put(`/User/${userId}/dark-mode`, { darkMode });
     return response.data;
   },
 };
