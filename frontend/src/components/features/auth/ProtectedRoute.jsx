@@ -1,8 +1,10 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import LoadingPage from "@/components/common/LoadingPage";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
-function ProtectedRoute({ children }) {
+function ProtectedRoute() {
   const { isAuthenticated, loading } = useAuth();
 
   if (loading) {
@@ -13,7 +15,15 @@ function ProtectedRoute({ children }) {
     return <Navigate to="/login" replace />;
   }
 
-  return <Outlet />;
+  return (
+    <>
+      <Header />
+      <main className="pt-20">
+        <Outlet />
+      </main>
+      <Footer />
+    </>
+  );
 }
 
 export default ProtectedRoute;
